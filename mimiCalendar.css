@@ -148,7 +148,7 @@ button {
     }
 
     100% {
-        transform: scale(0.7) rotate(-12deg);
+        transform: scale(1) rotate(-12deg);
         opacity: 0.2;
         filter: brightness(2);
     }
