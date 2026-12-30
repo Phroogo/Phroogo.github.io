@@ -47,7 +47,7 @@ doors.forEach(door => {
     button.className = "door";
     button.textContent = door.id;
 
-    button.style.left = door.x * 10 + "px";
+    button.style.left = 500 + door.x * 9 + "px";
     button.style.top = door.y + "%";
 
     
