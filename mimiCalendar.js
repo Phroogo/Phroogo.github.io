@@ -37,10 +37,27 @@ doors.forEach(door => {
     button.style.left = door.x + "%";
     button.style.top = door.y + "%";
 
-    button.addEventListener("click", () => {
-        openDoor(door);
+    
+    button.addEventListener("click", async () => {
+        if (button.classList.contains("opening") ||
+            button.classList.contains("opened")) {
+            return;
+        }
+    
+        button.classList.add("opening");
+    
+        spawnParticles(button);
+    
+        await new Promise(resolve =>
+            setTimeout(resolve, 650)
+        );
+    
+        button.classList.remove("opening");
         button.classList.add("opened");
+    
+        openDoor(door);
     });
+
 
     calendar.appendChild(button);
 });
