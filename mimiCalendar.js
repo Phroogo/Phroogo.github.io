@@ -66,3 +66,37 @@ overlay.addEventListener("click", event => {
         hidePopup();
     }
 });
+
+
+function spawnParticles(button) {
+    const rect = button.getBoundingClientRect();
+    const calendarRect = calendar.getBoundingClientRect();
+
+    const centerX = rect.left - calendarRect.left + rect.width / 2;
+    const centerY = rect.top - calendarRect.top + rect.height / 2;
+
+    for (let i = 0; i < 18; i++) {
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+
+        particle.style.left = centerX + "px";
+        particle.style.top = centerY + "px";
+
+        particle.style.setProperty(
+            "--dx",
+            (Math.random() * 140 - 70) + "px"
+        );
+
+        particle.style.setProperty(
+            "--dy",
+            (Math.random() * 140 - 100) + "px"
+        );
+
+        calendar.appendChild(particle);
+
+        particle.addEventListener("animationend", () => {
+            particle.remove();
+        });
+    }
+}
