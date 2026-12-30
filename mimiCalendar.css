@@ -21,9 +21,9 @@ header h1 {
 
 .calendar {
     position: relative;
-    width: 1920;
-    height: 1080;
-    background-image: url("mimiCalendarAssets/background.png");
+    width: 100%;
+    min-height: 100vh;
+    background-image: url("assets/background.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
