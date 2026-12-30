@@ -12,30 +12,31 @@ const nextButton = document.getElementById("nextButton");
 // Positions are percentages of the background.
 
 const doors = [
-    { id: 1,  x: 8,  y: 12, title: "Door 1",  content: "Surprise goes here!" },
-    { id: 2,  x: 23, y: 8,  title: "Door 2",  content: "Surprise goes here!" },
-    { id: 3,  x: 42, y: 14, title: "Door 3",  content: "Surprise goes here!" },
-    { id: 4,  x: 63, y: 7,  title: "Door 4",  content: "Surprise goes here!" },
-    { id: 5,  x: 84, y: 13, title: "Door 5",  content: "Surprise goes here!" },
-    { id: 6,  x: 94, y: 29, title: "Door 6",  content: "Surprise goes here!" },
-    { id: 7,  x: 79, y: 34, title: "Door 7",  content: "Surprise goes here!" },
-    { id: 8,  x: 60, y: 28, title: "Door 8",  content: "Surprise goes here!" },
-    { id: 9,  x: 39, y: 37, title: "Door 9",  content: "Surprise goes here!" },
-    { id: 10, x: 19, y: 29, title: "Door 10", content: "Surprise goes here!" },
-    { id: 11, x: 5,  y: 44, title: "Door 11", content: "Surprise goes here!" },
-    { id: 12, x: 20, y: 55, title: "Door 12", content: "Surprise goes here!" },
-    { id: 13, x: 38, y: 48, title: "Door 13", content: "Surprise goes here!" },
-    { id: 14, x: 58, y: 54, title: "Door 14", content: "Surprise goes here!" },
-    { id: 15, x: 78, y: 46, title: "Door 15", content: "Surprise goes here!" },
-    { id: 16, x: 94, y: 58, title: "Door 16", content: "Surprise goes here!" },
-    { id: 17, x: 86, y: 78, title: "Door 17", content: "Surprise goes here!" },
-    { id: 18, x: 66, y: 88, title: "Door 18", content: "Surprise goes here!" },
-    { id: 19, x: 47, y: 78, title: "Door 19", content: "Surprise goes here!" },
-    { id: 20, x: 27, y: 88, title: "Door 20", content: "Surprise goes here!" },
-    { id: 21, x: 8,  y: 78, title: "Door 21", content: "Surprise goes here!" },
-    { id: 22, x: 15, y: 65, title: "Door 22", content: "Surprise goes here!" },
-    { id: 23, x: 37, y: 66, title: "Door 23", content: "Surprise goes here!" },
-    { id: 25, x: 59, y: 72, title: "Door 24", content: "Surprise goes here!" }
+    { id: 1,  x: 6,  y: 15, title: "Door 1",  content: "Surprise goes here!" },
+    { id: 2,  x: 19, y: 7,  title: "Door 2",  content: "Surprise goes here!" },
+    { id: 3,  x: 33, y: 10, title: "Door 3",  content: "Surprise goes here!" },
+    { id: 4,  x: 47, y: 17,  title: "Door 4",  content: "Surprise goes here!" },
+    { id: 5,  x: 61, y: 10, title: "Door 5",  content: "Surprise goes here!" },
+    { id: 6,  x: 75, y: 7, title: "Door 6",  content: "Surprise goes here!" },
+    { id: 7,  x: 88, y: 15, title: "Door 7",  content: "Surprise goes here!" },
+    { id: 8,  x: 92, y: 30, title: "Door 8",  content: "Surprise goes here!" },
+    { id: 9,  x: 90, y: 44, title: "Door 9",  content: "Surprise goes here!" },
+    { id: 10, x: 83, y: 56, title: "Door 10", content: "Surprise goes here!" },
+    { id: 11, x: 75, y: 67, title: "Door 11", content: "Surprise goes here!" },
+    { id: 12, x: 67, y: 78, title: "Door 12", content: "Surprise goes here!" },
+    { id: 13, x: 57, y: 87, title: "Door 13", content: "Surprise goes here!" },
+    { id: 14, x: 47, y: 92, title: "Door 14", content: "Surprise goes here!" },
+    { id: 15, x: 37, y: 87, title: "Door 15", content: "Surprise goes here!" },
+    { id: 16, x: 27, y: 78, title: "Door 16", content: "Surprise goes here!" },
+    { id: 17, x: 19, y: 67, title: "Door 17", content: "Surprise goes here!" },
+    { id: 18, x: 11, y: 56, title: "Door 18", content: "Surprise goes here!" },
+    { id: 19, x: 4,  y: 44, title: "Door 19", content: "Surprise goes here!" },
+    { id: 20, x: 2,  y: 30, title: "Door 20", content: "Surprise goes here!" },
+    { id: 21, x: 12, y: 29, title: "Door 21", content: "Surprise goes here!" },
+    { id: 22, x: 22, y: 35, title: "Door 22", content: "Surprise goes here!" },
+    { id: 23, x: 30, y: 46, title: "Door 23", content: "Surprise goes here!" },
+    { id: 24, x: 38, y: 56, title: "Door 24", content: "Surprise goes here!" },
+    { id: 25, x: 47, y: 50, title: "Door 25", content: "Surprise goes here!" }
 ];
 
 // Generate the doors
@@ -46,7 +47,7 @@ doors.forEach(door => {
     button.className = "door";
     button.textContent = door.id;
 
-    button.style.left = door.x + "%";
+    button.style.left = door.x * 13 + "px";
     button.style.top = door.y + "%";
 
     
