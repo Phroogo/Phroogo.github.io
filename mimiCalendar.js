@@ -25,7 +25,7 @@ const doors = [
     { id: 11, x: 75, y: 67, title: "Door 11", content: "Surprise goes here!" },
     { id: 12, x: 67, y: 78, title: "Door 12", content: "Surprise goes here!" },
     { id: 13, x: 57, y: 87, title: "Door 13", content: "Surprise goes here!" },
-    { id: 14, x: 47, y: 92, title: "Door 14", content: "Surprise goes here!" },
+    { id: 14, x: 47, y: 93, title: "Door 14", content: "Surprise goes here!" },
     { id: 15, x: 37, y: 87, title: "Door 15", content: "Surprise goes here!" },
     { id: 16, x: 27, y: 78, title: "Door 16", content: "Surprise goes here!" },
     { id: 17, x: 19, y: 67, title: "Door 17", content: "Surprise goes here!" },
@@ -47,7 +47,7 @@ doors.forEach(door => {
     button.className = "door";
     button.textContent = door.id;
 
-    button.style.left = door.x * 13 + "px";
+    button.style.left = door.x * 10 + "px";
     button.style.top = door.y + "%";
 
     
