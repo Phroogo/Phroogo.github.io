@@ -35,7 +35,7 @@ const doors = [
     { id: 21, x: 8,  y: 78, title: "Door 21", content: "Surprise goes here!" },
     { id: 22, x: 15, y: 65, title: "Door 22", content: "Surprise goes here!" },
     { id: 23, x: 37, y: 66, title: "Door 23", content: "Surprise goes here!" },
-    { id: 24, x: 59, y: 72, title: "Door 24", content: "Surprise goes here!" }
+    { id: 25, x: 59, y: 72, title: "Door 24", content: "Surprise goes here!" }
 ];
 
 // Generate the doors
