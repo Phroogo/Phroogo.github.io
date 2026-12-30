@@ -21,19 +21,20 @@ header h1 {
 
 .calendar {
     position: relative;
-    width: min(100%, 1200px);
-    aspect-ratio: 16 / 9;
-    margin: auto;
-
+    width: 100%;
+    min-height: 100vh;
     background-image: url("assets/background.png");
-    background-size: 100% 100%;
+    background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
 /* Individual doors */
 
 .door {
     position: absolute;
+    transform: translate(-50%, -50%);
+
 
     width: 7%;
     aspect-ratio: 1 / 1;
