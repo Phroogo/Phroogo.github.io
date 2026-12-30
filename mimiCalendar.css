@@ -33,8 +33,6 @@ header h1 {
 
 .door {
     position: absolute;
-    transform: translate(-50%, -50%);
-
 
     width: 7%;
     aspect-ratio: 1 / 1;
