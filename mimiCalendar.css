@@ -76,6 +76,10 @@ header h1 {
     border-color: #b7d5a5;
 }
 
+.big-door {
+    transform: scale(1.25);
+}
+
 /* Popup */
 
 .overlay {
