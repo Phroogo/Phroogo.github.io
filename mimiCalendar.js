@@ -111,7 +111,7 @@ doors.forEach(door => {
 // Popup logic
 
 function openDoor(door) {
-	if (door.id === 1) {
+	if (door.id == 1) {
         document.getElementById("letterOverlay")
             .classList.remove("hidden");
 
