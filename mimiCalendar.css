@@ -80,6 +80,10 @@ header h1 {
     transform: scale(1.25);
 }
 
+.biggest-door {
+    transform: scale(1.5);
+}
+
 /* Popup */
 
 .overlay {
