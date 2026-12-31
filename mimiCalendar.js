@@ -40,7 +40,7 @@ const doors = [
 ];
 
 function isDoorUnlocked(door) {
-    const unlockDate = new Date(2027, 0, door.id);
+    const unlockDate = new Date(2026, 0, door.id);
     unlockDate.setHours(0, 0, 0, 0);
 
     const today = new Date();
@@ -111,11 +111,24 @@ doors.forEach(door => {
 // Popup logic
 
 function openDoor(door) {
+	if (door.id === 1) {
+        document.getElementById("letterOverlay")
+            .classList.remove("hidden");
+
+        return;
+    }
+	
     popupTitle.textContent = door.title;
     popupContent.textContent = door.content;
 
     overlay.classList.remove("hidden");
 }
+
+document.getElementById("closeLetter")
+    .addEventListener("click", () => {
+        document.getElementById("letterOverlay")
+            .classList.add("hidden");
+    });
 
 function hidePopup() {
     overlay.classList.add("hidden");
