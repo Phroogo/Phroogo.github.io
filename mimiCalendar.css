@@ -40,16 +40,22 @@ header h1 {
     border: 2px solid #e8c68b;
     border-radius: 8px;
 
-    background: #FDE7F0;
+    background: #C04F7C;
     color: #FDE7F0;
 
-    font-size: clamp(12px, 2vw, 24px);
+    font-size: 15px;
     font-weight: bold;
+    font-family: "Comic Sans MS", "Comic Sans";
 
     cursor: pointer;
 
     box-shadow: 0 4px 0 #40271b;
     transition: transform 0.15s, filter 0.15s;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;
 }
 
 .door:hover {
