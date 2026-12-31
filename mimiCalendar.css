@@ -27,10 +27,6 @@ header {
     padding: 15px 10px;
 }
 
-header h1 {
-    margin-top: -5px;
-}
-
 .calendar {
     position: relative;
     width: 1900;
