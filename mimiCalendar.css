@@ -43,9 +43,9 @@ header h1 {
     background: #C04F7C;
     color: #FDE7F0;
 
-    font-size: 15px;
+    font-size: 13px;
     font-weight: bold;
-    font-family: "Comic Sans MS", "Comic Sans";
+    font-family: "Manrope";
 
     cursor: pointer;
 
@@ -55,7 +55,7 @@ header h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-top: 10px;
+    padding-top: 12px;
 }
 
 .door:hover {
