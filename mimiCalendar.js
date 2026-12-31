@@ -157,3 +157,49 @@ function spawnParticles(button) {
         });
     }
 }
+
+function updateCountdown() {
+    const now = new Date();
+
+    // January 1st, 2027
+    const startDate = new Date(2027, 0, 1);
+    startDate.setHours(0, 0, 0, 0);
+
+    const today = new Date(now);
+    today.setHours(0, 0, 0, 0);
+
+    const daysPassed = Math.floor(
+        (today - startDate) / 86400000
+    );
+
+    const nextDoor = Math.max(1, daysPassed + 2);
+
+    if (nextDoor > 25) {
+        document.getElementById("countdown").innerHTML =
+            "<p>All surprises have been unlocked! ♡</p>";
+        return;
+    }
+
+    const targetDate = new Date(2027, 0, nextDoor);
+    const difference = targetDate - now;
+
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor((difference % 86400000) / 3600000);
+    const minutes = Math.floor((difference % 3600000) / 60000);
+    const seconds = Math.floor((difference % 60000) / 1000);
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
