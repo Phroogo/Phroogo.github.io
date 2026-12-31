@@ -87,6 +87,7 @@ header {
 
 .biggest-door:hover {
     transform: scale(1.7);
+    filter: brightness(1.3);
 }
 
 /* Popup */
@@ -224,12 +225,12 @@ button {
 
 .door.big-door.locked,
 .door.big-door.locked:hover {
-    transform: none;
+    transform: 1.25;
 }
 
 .door.biggest-door.locked,
 .door.biggest-door.locked:hover {
-    transform: none;
+    transform: 1.5;
 }
 
 #countdown {
