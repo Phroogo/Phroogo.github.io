@@ -135,11 +135,3 @@ function spawnParticles(button) {
         });
     }
 }
-
-const intro = document.getElementById("intro-bg");
-const loop = document.getElementById("loop-bg");
-
-intro.addEventListener("ended", () => {
-    intro.style.opacity = "0";
-    loop.style.opacity = "1";
-});
