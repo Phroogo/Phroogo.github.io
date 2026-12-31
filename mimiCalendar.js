@@ -36,7 +36,7 @@ const doors = [
     { id: 22, x: 2,  y: 30, doorType: "1", title: "Door 20", content: "Surprise goes here!" },
     { id: 23, x: 32, y: 45, doorType: "1", title: "Door 6",  content: "Surprise goes here!" },
     { id: 24, x: 62, y: 45, doorType: "3", title: "Door 24", content: "Surprise goes here!" },
-    { id: 25, x: 47, y: 52, doorType: "2", title: "Door 25", content: "Surprise goes here!" }
+    { id: 25, x: 47, y: 54, doorType: "2", title: "Door 25", content: "Surprise goes here!" }
 ];
 
 function isDoorUnlocked(door) {
