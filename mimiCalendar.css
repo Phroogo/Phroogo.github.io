@@ -210,3 +210,13 @@ button {
         opacity: 0;
     }
 }
+
+.door.locked {
+    filter: grayscale(0.35) brightness(0.75);
+    cursor: not-allowed;
+}
+
+.door.locked:hover {
+    transform: none;
+    filter: grayscale(0.35) brightness(0.75);
+}
