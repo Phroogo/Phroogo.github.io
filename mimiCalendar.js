@@ -39,6 +39,16 @@ const doors = [
     { id: 25, x: 47, y: 54, doorType: "2", title: "Door 25", content: "Surprise goes here!" }
 ];
 
+function isDoorUnlocked(door) {
+    const unlockDate = new Date(2027, 0, door.id);
+    unlockDate.setHours(0, 0, 0, 0);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return today >= unlockDate;
+}
+
 // Generate the doors
 
 doors.forEach(door => {
@@ -55,13 +65,25 @@ doors.forEach(door => {
 	button.style.left = 500 + door.x * 9 + "px";
 	button.style.top = door.y + "%";
 
+	// Check whether the door is unlocked
+    if (!isDoorUnlocked(door)) {
+        button.classList.add("locked");
+        button.title = "This door isn't available yet!";
+    }
 	
 	button.addEventListener("click", async () => {
+		
+		// Check again when clicked
+        if (!isDoorUnlocked(door)) {
+            return;
+        }
+		
 		if (button.classList.contains("opening") ||
 			button.classList.contains("opened")) {
 			return;
 		}
-	
+
+		button.classList.remove("locked");
 		button.classList.add("opening");
 	
 		spawnParticles(button);
