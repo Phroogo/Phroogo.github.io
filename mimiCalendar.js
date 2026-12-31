@@ -44,6 +44,13 @@ const doors = [
 doors.forEach(door => {
     const button = document.createElement("button");
 
+    const randomDoor = Math.floor(Math.random() * 4) + 1;
+
+    button.style.backgroundImage = `url("mimiCalendarAssets/door${randomDoor}.png")`;
+    button.style.backgroundSize = "contain";
+    button.style.backgroundRepeat = "no-repeat";
+    button.style.backgroundPosition = "center";
+    
     button.className = "door";
     button.textContent = door.id;
 
