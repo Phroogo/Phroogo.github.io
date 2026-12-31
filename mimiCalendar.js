@@ -63,7 +63,7 @@ doors.forEach(door => {
 	button.textContent = door.id;
 
 	button.style.left = 500 + door.x * 9 + "px";
-	button.style.top = door.y + "%";
+	button.style.top = door.y * 7 + "px";
 
 	// Check whether the door is unlocked
     if (!isDoorUnlocked(door)) {
