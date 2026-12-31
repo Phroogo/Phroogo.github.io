@@ -40,8 +40,8 @@ header h1 {
     border: 2px solid #e8c68b;
     border-radius: 8px;
 
-    background: #75472d;
-    color: #ffe4a9;
+    background: #FDE7F0;
+    color: #FDE7F0;
 
     font-size: clamp(12px, 2vw, 24px);
     font-weight: bold;
