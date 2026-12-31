@@ -62,6 +62,12 @@ doors.forEach(door => {
 	button.className = "door";
 	button.textContent = door.id;
 
+	if (door.id >= 23 && door.id <= 24) {
+		button.classList.add("big-door");
+	} else if (door.id == 25) {
+		button.classList.add("biggest-door");	
+	}
+	
 	button.style.left = 485 + door.x * 9 + "px";
 	button.style.top = door.y * 7 + "px";
 
