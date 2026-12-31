@@ -16,7 +16,7 @@ const doors = [
     { id: 2,  x: 15, y: 6,  doorType: "2", title: "Door 2",  content: "Surprise goes here!" },
     { id: 3,  x: 26, y: 8,  doorType: "3", title: "Door 3",  content: "Surprise goes here!" },
     { id: 4,  x: 37, y: 13, doorType: "1", title: "Door 4",  content: "Surprise goes here!" },
-    { id: 5,  x: 47, y: 19, doorType: "2", title: "Door 5",  content: "Surprise goes here!" },
+    { id: 5,  x: 47, y: 18, doorType: "2", title: "Door 5",  content: "Surprise goes here!" },
     { id: 6,  x: 57, y: 13, doorType: "3", title: "Door 21", content: "Surprise goes here!" },
     { id: 7,  x: 68, y: 8,  doorType: "1", title: "Door 22", content: "Surprise goes here!" },
     { id: 8,  x: 79, y: 6,  doorType: "2", title: "Door 23", content: "Surprise goes here!" },
