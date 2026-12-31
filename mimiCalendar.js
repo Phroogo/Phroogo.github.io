@@ -35,7 +35,8 @@ const doors = [
     { id: 21, x: 4,  y: 40, doorType: "3", title: "Door 19", content: "Surprise goes here!" },
     { id: 22, x: 2,  y: 26, doorType: "1", title: "Door 20", content: "Surprise goes here!" },
     { id: 23, x: 32, y: 41, doorType: "1", title: "Door 6",  content: "Surprise goes here!" },
-    { id: 24, x: 62, y: 41, doorType: "3", title: "Door 24", content: "Surprise goes here!" }
+    { id: 24, x: 62, y: 41, doorType: "3", title: "Door 24", content: "Surprise goes here!" },
+    { id: 25, x: 47, y: 50, doorType: "2", title: "Door 25", content: "Surprise goes here!" }
 ];
 
 function isDoorUnlocked(door) {
@@ -61,7 +62,7 @@ doors.forEach(door => {
 	button.className = "door";
 	button.textContent = door.id;
 
-	button.style.left = 450 + door.x * 9 + "px";
+	button.style.left = 485 + door.x * 9 + "px";
 	button.style.top = door.y * 7 + "px";
 
 	// Check whether the door is unlocked
