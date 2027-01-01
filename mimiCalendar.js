@@ -230,10 +230,11 @@ setInterval(updateCountdown, 1000);
 const compliments = [
     "I love how you can make me smile even on my worst days.",
     "I love how you keep pushing despite everything.",
+    "I love seeing your kindness, that you give to everyone",
     "I love how excited I get whenever I see a notification from you.",
-    "You make even stupid conversations feel special.",
+    "I love how you make even stupid conversations feel special.",
 	"I love sharing my time with you.",
-	"I love telling you about things in my life.",
+	"I love telling you about things.",
 	"I love listening to your stories.",
     "I love getting to know every little thing about you.",
     "You have no idea how much happiness you bring into my life."
