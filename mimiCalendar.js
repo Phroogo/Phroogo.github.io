@@ -405,11 +405,37 @@ function openQuiz() {
 
     document.querySelector(".popup").classList.add("quiz-mode");
 
-    popupTitle.textContent = "How well do you know me? ♡";
+    popupTitle.textContent = "A little quiz for you :>";
+
+    popupContent.innerHTML = `
+        <div class="quiz-intro">
+            <div class="quiz-intro-heart">♡</div>
+
+            <h2>How well do you know me?</h2>
+
+            <p>
+                Haiiii!!! I am slowly running out of ideas so today you get a quiz!
+            </p>
+
+            <p>
+                You better not choose anything wrong :> Good luck pookieeee ♡
+            </p>
+
+            <p class="quiz-intro-small">
+                I hope you have fun ♡
+            </p>
+
+            <button id="startQuiz" class="quiz-next">
+                Start the quiz ♡
+            </button>
+        </div>
+    `;
+
+    document.getElementById("startQuiz").addEventListener("click", () => {
+        showQuizQuestion();
+    });
 
     overlay.classList.remove("hidden");
-
-    showQuizQuestion();
 }
 
 function showQuizQuestion() {
