@@ -232,9 +232,10 @@ const compliments = [
     "I love how you keep pushing despite everything.",
     "I love seeing your kindness, that you give to everyone",
     "I love how excited I get whenever I see a notification from you.",
+    "I love texting you every single day.",
     "I love how you make even stupid conversations feel special.",
 	"I love sharing my time with you.",
-	"I love telling you about things.",
+	"I love telling you about even the little things.",
 	"I love listening to your stories.",
     "I love getting to know every little thing about you.",
     "You have no idea how much happiness you bring into my life."
@@ -250,10 +251,8 @@ function openJar() {
     jarPopup.innerHTML = `
         <h2>A Jar For you</h2>
 
-        <p class="jar-intro">
-            A little collection of reasons why you're so special to me.\n
-            Pick a little heart from the jar and see what it has to say.
-        </p>
+        <p class="jar-intro">A little collection of reasons why you're so special to me.</p>
+        <p class = "jar-intro">Pick a little heart from the jar and see what it has to say.</p>
 
         <div class="jar-area">
             <img
