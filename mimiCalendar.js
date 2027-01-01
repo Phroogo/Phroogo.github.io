@@ -118,6 +118,9 @@ function openDoor(door) {
     } else if (door.id === 2) {
         openJar();
         return;
+    } else if (door.id === 3) {
+        openQuiz();
+        return;
     }
 	
     popupTitle.textContent = door.title;
@@ -134,7 +137,7 @@ document.getElementById("closeLetter")
 
 function hidePopup() {
     overlay.classList.add("hidden");
-	document.querySelector(".popup").classList.remove("jar-mode");
+	document.querySelector(".popup").classList.remove("jar-mode", "quiz-mode");
 }
 
 closePopup.addEventListener("click", hidePopup);
@@ -311,4 +314,220 @@ function openJar() {
     });
 
     overlay.classList.remove("hidden");
+}
+
+const quizQuestions = [
+    {
+        question: "Example question 1: What is Adam's favourite...? ",
+        answers: [
+            {
+                text: "Answer A",
+                correct: true,
+                feedback: "Okayyy, you actually know me :>"
+            },
+            {
+                text: "Answer B",
+                correct: false,
+                feedback: "Close, but not quiteee!"
+            },
+            {
+                text: "Answer C",
+                correct: false,
+                feedback: "Cmon really? 😭"
+            },
+            {
+                text: "Answer D",
+                correct: false,
+                feedback: "Where did you even get that from 😭"
+            }
+        ]
+    },
+
+    {
+        question: "Example question 2: What would Adam rather do?",
+        answers: [
+            {
+                text: "Option A",
+                correct: false,
+                feedback: "Not a bad guess, but nope!"
+            },
+            {
+                text: "Option B",
+                correct: true,
+                feedback: "YAYYY, that's the one!"
+            },
+            {
+                text: "Option C",
+                correct: false,
+                feedback: "I'm starting to question how well you know me..."
+            },
+            {
+                text: "Option D",
+                correct: false,
+                feedback: "HAHAHA absolutely not."
+            }
+        ]
+    },
+
+    {
+        question: "Example question 3: Final question!",
+        answers: [
+            {
+                text: "Option A",
+                correct: false,
+                feedback: "Nopeee :>"
+            },
+            {
+                text: "Option B",
+                correct: false,
+                feedback: "Not quite!"
+            },
+            {
+                text: "Option C",
+                correct: false,
+                feedback: "Cmon Mimi 😭"
+            },
+            {
+                text: "Option D",
+                correct: true,
+                feedback: "THAT'S RIGHT!! ♡"
+            }
+        ]
+    }
+];
+
+let currentQuestion = 0;
+let quizScore = 0;
+
+function openQuiz() {
+    currentQuestion = 0;
+    quizScore = 0;
+
+    document.querySelector(".popup").classList.add("quiz-mode");
+
+    popupTitle.textContent = "How well do you know me? ♡";
+
+    overlay.classList.remove("hidden");
+
+    showQuizQuestion();
+}
+
+function showQuizQuestion() {
+    const question = quizQuestions[currentQuestion];
+
+    popupContent.innerHTML = `
+        <div class="quiz-container">
+
+            <p class="quiz-progress">
+                Question ${currentQuestion + 1} of ${quizQuestions.length}
+            </p>
+
+            <div class="quiz-progress-bar">
+                <div style="width: ${
+                    ((currentQuestion + 1) / quizQuestions.length) * 100
+                }%"></div>
+            </div>
+
+            <h3 class="quiz-question">
+                ${question.question}
+            </h3>
+
+            <div class="quiz-answers">
+                ${question.answers.map((answer, index) => `
+                    <button class="quiz-answer" data-index="${index}">
+                        ${answer.text}
+                    </button>
+                `).join("")}
+            </div>
+
+            <div id="quizFeedback"></div>
+
+        </div>
+    `;
+
+    popupContent.querySelectorAll(".quiz-answer")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+                selectQuizAnswer(Number(button.dataset.index));
+            });
+
+        });
+}
+
+function selectQuizAnswer(answerIndex) {
+    const question = quizQuestions[currentQuestion];
+    const answer = question.answers[answerIndex];
+
+    if (answer.correct) {
+        quizScore++;
+    }
+
+    // Disable all answers after choosing
+    popupContent.querySelectorAll(".quiz-answer")
+        .forEach(button => {
+            button.disabled = true;
+
+            if (Number(button.dataset.index) === answerIndex) {
+                button.classList.add("selected");
+            }
+        });
+
+    const feedback = document.getElementById("quizFeedback");
+
+    feedback.innerHTML = `
+        <div class="quiz-feedback">
+            <h3>${answer.correct ? "♡ Correct! ♡" : "Oh nooo..."}</h3>
+
+            <p>${answer.feedback}</p>
+
+            <button id="quizNext" class="quiz-next">
+                ${currentQuestion === quizQuestions.length - 1
+                    ? "See results ♡"
+                    : "Next question →"}
+            </button>
+        </div>
+    `;
+
+    document.getElementById("quizNext")
+        .addEventListener("click", () => {
+
+            currentQuestion++;
+
+            if (currentQuestion < quizQuestions.length) {
+                showQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+
+        });
+}
+
+function showQuizResults() {
+    popupContent.innerHTML = `
+        <div class="quiz-results">
+
+            <h2>You did it! ♡</h2>
+
+            <p class="quiz-score">
+                ${quizScore} / ${quizQuestions.length}
+            </p>
+
+            <p>
+                ${quizScore === quizQuestions.length
+                    ? "PERFECT SCORE!! You really do know me :>"
+                    : quizScore >= Math.ceil(quizQuestions.length / 2)
+                        ? "Not bad at all! I'll give you a hug anyway ♡"
+                        : "We clearly have some things to discuss 😭"}
+            </p>
+
+            <button class="quiz-next" id="quizFinish">
+                Back to calendar ♡
+            </button>
+
+        </div>
+    `;
+
+    document.getElementById("quizFinish")
+        .addEventListener("click", hidePopup);
 }
