@@ -116,6 +116,9 @@ function openDoor(door) {
             .classList.remove("hidden");
 
         return;
+    } else if (door.id === 2) {
+        openJar();
+        return;
     }
 	
     popupTitle.textContent = door.title;
@@ -132,6 +135,7 @@ document.getElementById("closeLetter")
 
 function hidePopup() {
     overlay.classList.add("hidden");
+	document.querySelector(".popup").classList.remove("jar-mode");
 }
 
 closePopup.addEventListener("click", hidePopup);
@@ -222,3 +226,87 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+
+const compliments = [
+    "I love how you can make me smile even on my worst days. ♡",
+    "Your presence makes everything feel a little warmer.",
+    "I love how excited I get whenever I see a notification from you.",
+    "You make ordinary conversations feel special.",
+    "I love getting to know every little thing about you.",
+    "You have no idea how much happiness you bring into my life."
+];
+
+function openJar() {
+	document.querySelector(".popup").classList.add("jar-mode");
+    popupContent.innerHTML = "";
+
+    const jarPopup = document.createElement("div");
+    jarPopup.className = "jar-popup";
+
+    jarPopup.innerHTML = `
+        <h2>A Jar Full of Reasons ♡</h2>
+
+        <p class="jar-intro">
+            A little collection of reasons why you're so special to me.
+            Pick a little heart from the jar and see what it has to say.
+        </p>
+
+        <div class="jar-area">
+            <img
+                src="mimiCalendarAssets/jar.png"
+                class="jar-image"
+                alt="A jar full of little love notes"
+            >
+
+            ${compliments.map((_, index) => `
+                <button
+                    class="jar-note"
+                    data-index="${index}"
+                    aria-label="Open reason ${index + 1}"
+                >♡</button>
+            `).join("")}
+        </div>
+
+        <div class="jar-counter">
+            Pick any little note ♡
+        </div>
+
+        <div id="jarCompliment"></div>
+    `;
+
+    popupContent.appendChild(jarPopup);
+
+    jarPopup.querySelectorAll(".jar-note").forEach(note => {
+        note.addEventListener("click", () => {
+            const index = Number(note.dataset.index);
+
+            const complimentBox =
+                jarPopup.querySelector("#jarCompliment");
+
+            complimentBox.innerHTML = `
+                <div class="jar-compliment">
+                    <p>${compliments[index]}</p>
+                    <small>Reason ${index + 1} ♡</small>
+
+                    <button class="jar-back">
+                        Pick another note
+                    </button>
+                </div>
+            `;
+
+            jarPopup.querySelector(".jar-counter")
+                .textContent = "A little reminder just for you ♡";
+
+            complimentBox.querySelector(".jar-back")
+                .addEventListener("click", () => {
+                    complimentBox.innerHTML = "";
+
+                    jarPopup.querySelector(".jar-counter")
+                        .textContent = "Pick any little note ♡";
+                });
+        });
+    });
+
+    overlay.classList.remove("hidden");
+}
