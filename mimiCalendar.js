@@ -229,10 +229,13 @@ setInterval(updateCountdown, 1000);
 
 
 const compliments = [
-    "I love how you can make me smile even on my worst days. ♡",
-    "Your presence makes everything feel a little warmer.",
+    "I love how you can make me smile even on my worst days.",
+    "I love how you keep pushing despite everything.",
     "I love how excited I get whenever I see a notification from you.",
-    "You make ordinary conversations feel special.",
+    "You make even stupid conversations feel special.",
+	"I love sharing my time with you.",
+	"I love telling you about things in my life.",
+	"I love listening to your stories.",
     "I love getting to know every little thing about you.",
     "You have no idea how much happiness you bring into my life."
 ];
@@ -245,10 +248,10 @@ function openJar() {
     jarPopup.className = "jar-popup";
 
     jarPopup.innerHTML = `
-        <h2>A Jar Full of Reasons ♡</h2>
+        <h2>A Jar For you</h2>
 
         <p class="jar-intro">
-            A little collection of reasons why you're so special to me.
+            A little collection of reasons why you're so special to me.\n
             Pick a little heart from the jar and see what it has to say.
         </p>
 
@@ -256,7 +259,7 @@ function openJar() {
             <img
                 src="mimiCalendarAssets/jar.png"
                 class="jar-image"
-                alt="A jar full of little love notes"
+                alt="A jar full of little notes"
             >
 
             ${compliments.map((_, index) => `
@@ -269,7 +272,7 @@ function openJar() {
         </div>
 
         <div class="jar-counter">
-            Pick any little note ♡
+            Pick any note
         </div>
 
         <div id="jarCompliment"></div>
@@ -287,7 +290,7 @@ function openJar() {
             complimentBox.innerHTML = `
                 <div class="jar-compliment">
                     <p>${compliments[index]}</p>
-                    <small>Reason ${index + 1} ♡</small>
+                    <small>Reason ${index + 1}</small>
 
                     <button class="jar-back">
                         Pick another note
@@ -296,14 +299,14 @@ function openJar() {
             `;
 
             jarPopup.querySelector(".jar-counter")
-                .textContent = "A little reminder just for you ♡";
+                .textContent = "A little reminder just for you :>";
 
             complimentBox.querySelector(".jar-back")
                 .addEventListener("click", () => {
                     complimentBox.innerHTML = "";
 
                     jarPopup.querySelector(".jar-counter")
-                        .textContent = "Pick any little note ♡";
+                        .textContent = "Pick any little note";
                 });
         });
     });
