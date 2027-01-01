@@ -40,7 +40,7 @@ const doors = [
 ];
 
 function isDoorUnlocked(door) {
-    const unlockDate = new Date(2027, 0, door.id);
+    const unlockDate = new Date(2027, 0, door.id + 1);
     unlockDate.setHours(0, 0, 0, 0);
 
     const today = new Date();
