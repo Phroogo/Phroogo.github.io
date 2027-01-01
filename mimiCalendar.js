@@ -84,8 +84,7 @@ doors.forEach(door => {
             return;
         }
 		
-		if (button.classList.contains("opening") ||
-			button.classList.contains("opened")) {
+		if (button.classList.contains("opening")) {
 			return;
 		}
 
