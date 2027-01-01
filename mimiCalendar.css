@@ -356,3 +356,141 @@ button {
     color: #713B50;
     font-size: 13px;
 }
+
+
+/* =================================
+   JAR OF REASONS
+================================= */
+
+.jar-popup {
+    width: min(550px, 100%);
+    background: #FCE8EF;
+    color: #7D3658;
+    border: 3px solid #D99AB2;
+    border-radius: 22px;
+    padding: 30px 25px;
+    box-shadow: 0 15px 50px rgba(80, 30, 50, 0.3);
+    position: relative;
+    animation: popupAppear 0.35s ease-out;
+}
+
+.jar-popup h2 {
+    font-size: 28px;
+    margin: 5px 0 8px;
+    color: #A64F70;
+}
+
+.jar-intro {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Jar area */
+
+.jar-area {
+    position: relative;
+    width: min(320px, 100%);
+    margin: 0 auto;
+}
+
+.jar-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Clickable notes inside the jar */
+
+.jar-note {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    border: 2px solid #E5A8BD;
+    border-radius: 50%;
+    background: #FFF9F3;
+    color: #B34F78;
+    font-size: 19px;
+    cursor: pointer;
+    box-shadow: 0 3px 7px rgba(100, 40, 60, 0.2);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.jar-note:hover {
+    transform: scale(1.2) rotate(10deg);
+    background: #FFE0EB;
+}
+
+/* Positions of notes */
+
+.jar-note:nth-of-type(1) { left: 22%; top: 38%; }
+.jar-note:nth-of-type(2) { left: 43%; top: 29%; }
+.jar-note:nth-of-type(3) { left: 64%; top: 39%; }
+.jar-note:nth-of-type(4) { left: 30%; top: 57%; }
+.jar-note:nth-of-type(5) { left: 55%; top: 59%; }
+.jar-note:nth-of-type(6) { left: 44%; top: 45%; }
+
+/* Compliment card */
+
+.jar-compliment {
+    background: #FFF9F3;
+    border: 2px dashed #D99AB2;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+    animation: popupAppear 0.3s ease-out;
+}
+
+.jar-compliment p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #7D3658;
+    margin: 0;
+}
+
+.jar-compliment small {
+    display: block;
+    margin-top: 12px;
+    color: #B66A89;
+    font-size: 12px;
+}
+
+.jar-counter {
+    font-size: 12px;
+    color: #B66A89;
+    margin-top: 15px;
+}
+
+.jar-back {
+    background: #D77A9D;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.jar-back:hover {
+    background: #BD6388;
+}
+
+.popup.jar-mode {
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    max-height: 90vh;
+}
+
+.popup.jar-mode #popupTitle,
+.popup.jar-mode #nextButton {
+    display: none;
+}
+
+.popup.jar-mode .close {
+    z-index: 5;
+    color: #7D3658;
+}
