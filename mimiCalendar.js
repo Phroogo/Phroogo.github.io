@@ -318,82 +318,264 @@ function openJar() {
 
 const quizQuestions = [
     {
-        question: "Example question 1: What is Adam's favourite...? ",
+        question: "Okay let's start with an easy one :> What are my puppies' names?",
         answers: [
             {
-                text: "Answer A",
+                text: "Cherri & Ambi",
                 correct: true,
-                feedback: "Okayyy, you actually know me :>"
+                feedback: "If I'm feeling cute :>"
             },
             {
-                text: "Answer B",
+                text: "Ben & Dover",
                 correct: false,
-                feedback: "Close, but not quiteee!"
+                feedback: "I mean if you wanna"
             },
             {
-                text: "Answer C",
-                correct: false,
-                feedback: "Cmon really? 😭"
+                text: "Cherry & Amber",
+                correct: true,
+                feedback: "Very good girls :>"
             },
             {
-                text: "Answer D",
+                text: "Dog 1 & Dog 2",
                 correct: false,
-                feedback: "Where did you even get that from 😭"
+                feedback: "No no, that's just for cows"
             }
         ]
     },
 
     {
-        question: "Example question 2: What would Adam rather do?",
+        question: "Okay, okay, let's go harder. What's my favorite way of spending time?",
         answers: [
             {
-                text: "Option A",
+                text: "Playing games on steam",
                 correct: false,
-                feedback: "Not a bad guess, but nope!"
+                feedback: "Technically I like it, but not favoriteee :>"
             },
             {
-                text: "Option B",
+                text: "Alone like a nugget",
+                correct: false,
+                feedback: "A lone nugget :> but no, no point for you"
+            },
+            {
+                text: "With the puppies of course",
                 correct: true,
-                feedback: "YAYYY, that's the one!"
+                feedback: "There was a better answer, but fine, I'll give you that one :>"
             },
             {
-                text: "Option C",
-                correct: false,
-                feedback: "I'm starting to question how well you know me..."
-            },
-            {
-                text: "Option D",
-                correct: false,
-                feedback: "HAHAHA absolutely not."
+                text: "Anything as long as it's with you",
+                correct: true,
+                feedback: "How'd you knoooow :>"
             }
         ]
     },
 
     {
-        question: "Example question 3: Final question!",
+        question: "What am I most likely to do at 3AM (my time)?",
         answers: [
             {
-                text: "Option A",
+                text: "Overthinking absolutely everything",
+                correct: false,
+                feedback: "I don't usually do that :> I think"
+            },
+            {
+                text: "Sleeping like a responsible human being",
+                correct: true,
+                feedback: "I MEAN MOST OF THE TIME"
+            },
+            {
+                text: "Talk with you",
+                correct: false,
+                feedback: "Nope, not that late, I try to go to sleep earlier I think :>"
+            },
+            {
+                text: "Playing stuff",
+                correct: false,
+                feedback: "Sometimeeees, but rarely oki?"
+            }
+        ]
+    },
+
+    {
+        question: "Okay what am I like REALLY bad at?",
+        answers: [
+            {
+                text: "Math",
                 correct: false,
                 feedback: "Nopeee :>"
             },
             {
-                text: "Option B",
+                text: "Ping Pong",
                 correct: false,
-                feedback: "Not quite!"
+                feedback: "Hey I'm not the worst :>"
             },
             {
-                text: "Option C",
+                text: "Minecraft",
                 correct: false,
-                feedback: "Cmon Mimi 😭"
+                feedback: "HEY I AM GOOD AT THIS GAME 😭"
             },
             {
-                text: "Option D",
+                text: "Drawing",
                 correct: true,
-                feedback: "THAT'S RIGHT!! ♡"
+                feedback: "Ye I am fucking horrible"
             }
         ]
-    }
+    },
+
+    {
+        question: "How many times have you jumped on my face?",
+        answers: [
+            {
+                text: "1",
+                correct: false,
+                feedback: "I mean there was also that one time in Peak"
+            },
+            {
+                text: "2",
+                correct: true,
+                feedback: "Yup :> Cruiser, Peak and I think that's all :>"
+            },
+            {
+                text: "3",
+                correct: false,
+                feedback: "MAYBE, I'M NOT SURE, BUT I THINK TWO"
+            },
+            {
+                text: "4",
+                correct: false,
+                feedback: "I wish"
+            }
+        ]
+    },
+
+    {
+        question: "Who would win in a fight between us?",
+        answers: [
+            {
+                text: "Me",
+                correct: false,
+                feedback: "I think I'd be scared to touch you"
+            },
+            {
+                text: "You",
+                correct: true,
+                feedback: "Yeee you wanna beat my ass 😭"
+            },
+            {
+                text: "It'd be a tie",
+                correct: false,
+                feedback: "I mean if you're feeling generous"
+            },
+            {
+                text: "We wouldn't even fight",
+                correct: false,
+                feedback: "No, we definitely would, you wanna beat my ass"
+            }
+        ]
+    },
+
+    {
+        question: "How do we spend most of our time together?",
+        answers: [
+            {
+                text: "Yapping",
+                correct: true,
+                feedback: "Yeee even when we play we yap :>"
+            },
+            {
+                text: "Sending reels",
+                correct: false,
+                feedback: "I mean I'll give you that we do that a lot, but not for eleven hours straight 😭"
+            },
+            {
+                text: "PLAYING VIDEO GAMES",
+                correct: false,
+                feedback: "TECHNICALLY we yap while playing :>"
+            },
+            {
+                text: "Texting",
+                correct: false,
+                feedback: "We still text a lot, but not as much as we yaaaaaaaaap :>"
+            }
+        ]
+    },
+
+    {
+        question: "If I had to describe you in three words, what words do you think I'd use?",
+        answers: [
+            {
+                text: "Autistic, Childish, Freaky",
+                correct: false,
+                feedback: "The most autistic and freaky person I've met :> Not childish tho"
+            },
+            {
+                text: "Big, Normal, Responsible",
+                correct: false,
+                feedback: "BIG MIMI!!! Responsible mimi. Far from normal mimi :>"
+            },
+            {
+                text: "Caring, Funny, Annoying",
+                correct: false,
+                feedback: "Caring and funny of course :> but you ain't that annoying :>"
+            },
+            {
+                text: "Small, Pretty, Kind",
+                correct: true,
+                feedback: "Prettyyyyy :> and the other two :>>"
+            }
+        ]
+    },
+
+    {
+        question: "How many puppies is the right amount of puppies?",
+        answers: [
+            {
+                text: "One Puppy",
+                correct: false,
+                feedback: "I am sorry, but that is not enough puppies"
+            },
+            {
+                text: "INFINITE PUPPIES!!!!!!",
+                correct: false,
+                feedback: "INFINITE PUPPIES!!!!!!!!!!!! Might be a bit hard to take care of tho"
+            },
+            {
+                text: "Like a few puppies",
+                correct: false,
+                feedback: "Ye like a few puppies :>"
+            },
+            {
+                text: "No puppies",
+                correct: false,
+                feedback: "WRONG, life is horrible with no puppies"
+            }
+        ]
+    },
+
+    {
+        question: "Most important question, how pretty are you really?",
+        answers: [
+            {
+                text: "Very pretty",
+                correct: true,
+                feedback: "Sure, I can agree with that :>"
+            },
+            {
+                text: "The prettiest",
+                correct: true,
+                feedback: "YES YOU ARE!!!"
+            },
+            {
+                text: "Not pretty",
+                correct: false,
+                feedback: "WRONG"
+            },
+            {
+                text: "Ultra mega super pretty :>",
+                correct: true,
+                feedback: "HELL YEAH YOU ARE"
+            }
+        ]
+    },
 ];
 
 let currentQuestion = 0;
@@ -414,7 +596,7 @@ function openQuiz() {
             <h2>How well do you know me?</h2>
 
             <p>
-                Haiiii!!! I am slowly running out of ideas so today you get a quiz!
+                Haiiii!!! I made a little quiz for you, I hope you like it :>
             </p>
 
             <p>
@@ -541,10 +723,10 @@ function showQuizResults() {
 
             <p>
                 ${quizScore === quizQuestions.length
-                    ? "PERFECT SCORE!! You really do know me :>"
+                    ? "PERFECT SCORE!!! You really do know me :>"
                     : quizScore >= Math.ceil(quizQuestions.length / 2)
-                        ? "Not bad at all! I'll give you a hug anyway ♡"
-                        : "We clearly have some things to discuss 😭"}
+                        ? "You got some wrong. I'll give you a hug anyway ♡"
+                        : "mimi IT WASN'T THAT HARD"}
             </p>
 
             <button class="quiz-next" id="quizFinish">
